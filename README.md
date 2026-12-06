@@ -40,7 +40,14 @@ CSD Buddy reads every page of the listing you are on, once, and puts everything 
 - **Narrow with filters that fit the catalogue.** Category, brand, keywords found in product names, and price ranges are worked out from the products on the page. Nothing is hard-coded to cars, so it works for bikes, appliances and anything else the portal sells.
 - **Sort, export, move on.** Sort by price or name and export the exact view you are looking at as CSV.
 
-> Screenshots are intentionally left out of this repository: a real screenshot of the portal would reveal the reader's own eligibility and price ceiling. See the [landing page](https://manish-9245.github.io/csdbuddy/) for an illustration with sample data.
+<p align="center">
+  <img src="store/screenshots/1-can-buy-by-default.png" alt="CSD Buddy showing eligible products with category, brand, keyword and price filters" width="49%">
+  <img src="store/screenshots/2-search-and-keyword-filters.png" alt="Search with highlighted matches and a keyword filter, with live counts" width="49%">
+  <img src="store/screenshots/3-see-why-above-limit.png" alt="The Above limit view showing why products are not eligible" width="49%">
+  <img src="store/screenshots/4-price-ranges-dark-mode.png" alt="Dark mode with a price range filter applied" width="49%">
+</p>
+
+<sub>Screens use a made-up sample catalogue (see `store/mock/`), so no personal eligibility data is shown.</sub>
 
 ## Meet Tagi
 
@@ -127,14 +134,18 @@ csdbuddy/
 ├── manifest.json        Manifest V3, content script only, no permissions
 ├── content.js           The whole extension: crawl, parse, filter, UI, mascot
 ├── icons/               Toolbar and store icons (16, 32, 48, 128)
+├── _locales/            Store name and summary in English and Hindi
 ├── logo.svg             Master logo (Tagi)
 ├── BRANDING.md          Name, logo, colour, voice and mascot guide
 ├── PRIVACY.md           Privacy policy
-├── STORE_LISTING.md     Chrome Web Store copy
-└── docs/                Landing page and write-up (static, host anywhere)
-    ├── index.html, privacy.html
-    ├── robots.txt, sitemap.xml
-    └── assets/          Favicon, social card, logo
+├── STORE_LISTING.md     Chrome Web Store copy, SEO and GEO notes
+├── STORE_SUBMISSION.md  Step-by-step publishing checklist
+├── store/               Store assets: screenshots, promo tiles, mock catalogue
+│   └── make-screenshots.sh   Regenerates the screenshots (needs Chrome)
+└── docs/                Landing page, guides and write-up (static)
+    ├── index.html, privacy.html, guides/
+    ├── llms.txt, robots.txt, sitemap.xml
+    └── assets/          Favicon, social card, screenshots, logo
 ```
 
 ## Development
@@ -144,7 +155,7 @@ There is no build step. Edit `content.js`, click the reload icon for CSD Buddy o
 Package for the Chrome Web Store (extension files only):
 
 ```bash
-zip -r csd-buddy.zip manifest.json content.js icons
+zip -r csd-buddy.zip manifest.json content.js icons _locales -x '*.DS_Store'
 ```
 
 ## Landing page
@@ -161,6 +172,7 @@ Bug reports and ideas are welcome in [issues](https://github.com/manish-9245/csd
 - Favourites that persist.
 - “Newly eligible” and price-change notices when a refresh finds differences.
 - Saved searches.
+- Listing on the Chrome Web Store (see [STORE_SUBMISSION.md](STORE_SUBMISSION.md)).
 
 ## Licence
 

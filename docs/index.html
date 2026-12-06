@@ -10,6 +10,7 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0b4f4a">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/plain" href="llms.txt" title="LLM-readable summary">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
 <meta property="og:type" content="website">
@@ -31,7 +32,7 @@
 "applicationCategory":"BrowserApplication","operatingSystem":"Chrome, Microsoft Edge, Brave",
 "description":"A free browser extension that adds search, filters, sorting and eligibility display to the CSD AFD portal. Unofficial and not affiliated with the Canteen Stores Department.",
 "offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},
-"image":"https://manish-9245.github.io/csdbuddy/assets/og.png","url":"https://manish-9245.github.io/csdbuddy/"}
+"image":"https://manish-9245.github.io/csdbuddy/assets/og.png","url":"https://manish-9245.github.io/csdbuddy/","inLanguage":["en-IN","hi"],"softwareVersion":"1.1","sameAs":["https://github.com/manish-9245/csdbuddy"],"audience":{"@type":"Audience","audienceType":"Beneficiaries shopping on the CSD AFD portal","geographicArea":{"@type":"Country","name":"India"}},"screenshot":["https://manish-9245.github.io/csdbuddy/assets/shot-1-can-buy-by-default.jpg"]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -92,6 +93,9 @@ td.m,th.m{text-align:right;font-variant-numeric:tabular-nums}td.m b{display:bloc
 mark{background:var(--hl);color:inherit;border-radius:3px}
 .pill{display:inline-block;padding:1px 9px;border-radius:10px;font-size:13px;font-weight:700}.pill.y{background:var(--okbg);color:var(--ok)}.pill.x{background:var(--nobg);color:var(--no)}
 .note{padding:10px 16px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:20px}.gal figure{margin:0}.gal img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;display:block}.gal figcaption{margin-top:8px;color:var(--mute);font-size:14px}
+@media(max-width:700px){.gal{grid-template-columns:1fr}}
 ol.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:18px}
 ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
 ol.steps li:before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800}
@@ -117,7 +121,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--mute);fo
 <div class="wrap">
   <nav aria-label="Main">
     <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="32" height="32">CSD Buddy</a>
-    <a class="l" href="#why">Why</a><a class="l" href="#features">Features</a><a class="l" href="#install">Install</a><a class="l" href="#faq">FAQ</a>
+    <a class="l" href="#why">Why</a><a class="l" href="#features">Features</a><a class="l" href="#install">Install</a><a class="l" href="#faq">FAQ</a><a class="l" href="guides/list-everything-you-can-buy-on-afd.html">Guide</a>
   </nav>
 
   <main id="main">
@@ -144,6 +148,21 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--mute);fo
       </div>
     </header>
 
+    <section id="facts">
+      <h2>CSD Buddy at a glance</h2>
+      <dl>
+        <dt>What it is</dt><dd>A free, unofficial browser extension for Chrome, Edge and Brave that adds search, filters, sorting and an eligibility view to the CSD AFD portal (afd.csdindia.gov.in).</dd>
+        <dt>Who it is for</dt><dd>Anyone who shops on the AFD portal and wants to see, in one list, which products they are eligible to buy.</dd>
+        <dt>Cost</dt><dd>Free.</dd>
+        <dt>Permissions</dt><dd>None requested. It runs only on afd.csdindia.gov.in.</dd>
+        <dt>Privacy</dt><dd>No analytics, no tracking, no data sent anywhere. The product list is cached locally in your browser for 12 hours.</dd>
+        <dt>Works for</dt><dd>Any product type on the portal: cars, two-wheelers, appliances and more.</dd>
+        <dt>What it never does</dt><dd>Place orders, fill forms, or decide eligibility. Eligibility is whatever the portal reports for your account.</dd>
+        <dt>Guides</dt><dd><a href="guides/list-everything-you-can-buy-on-afd.html">See every product you can buy</a> · <a href="guides/not-eligible-to-buy-this-product.html">What “not eligible to buy this product” means</a></dd>
+        <dt>Source and issues</dt><dd><a href="https://github.com/manish-9245/csdbuddy">github.com/manish-9245/csdbuddy</a></dd>
+      </dl>
+    </section>
+
     <section id="why">
       <h2>The portal makes you work for a simple answer</h2>
       <p class="sub">“Can I buy this?” should take one glance. On the AFD portal it takes a hover over each of twelve cards per page.</p>
@@ -164,6 +183,17 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--mute);fo
         <dt>Remembers and respects you</dt><dd>Keeps your filters between visits, follows your light or dark theme, honours reduced-motion, and folds neatly into a narrow window.</dd>
         <dt>Tagi the mascot</dt><dd>The logo is alive. Its eyes follow your cursor, it rocks while reading the portal, hops when it finds products, and frowns if a filter matches nothing. Click it for a tip.</dd>
       </dl>
+    </section>
+
+    <section id="screens">
+      <h2>See it in action</h2>
+      <p class="sub">Real CSD Buddy screens on a made-up sample catalogue. Your own view shows your real products and eligibility.</p>
+      <div class="gal">
+        <figure><img src="assets/shot-1-can-buy-by-default.jpg" width="1100" height="688" loading="lazy" alt="CSD Buddy showing a sample catalogue with the Can buy view selected, category, brand and keyword filters on the left and a price-sorted product table"><figcaption>Eligible products by default, with filters that fit the catalogue.</figcaption></figure>
+        <figure><img src="assets/shot-2-search-and-keyword-filters.jpg" width="1100" height="688" loading="lazy" alt="Searching for a product name with highlighted matches and a keyword filter chip, with live counts beside every filter"><figcaption>Search and keyword filters, with highlighted matches and live counts.</figcaption></figure>
+        <figure><img src="assets/shot-3-see-why-above-limit.jpg" width="1100" height="688" loading="lazy" alt="The Above limit view listing products with the reason each one is not eligible"><figcaption>Switch to Above limit to see why a product is out of reach.</figcaption></figure>
+        <figure><img src="assets/shot-4-price-ranges-dark-mode.jpg" width="1100" height="688" loading="lazy" alt="CSD Buddy in dark mode with a price range chip applied"><figcaption>Price ranges drawn from the real price spread, in dark mode.</figcaption></figure>
+      </div>
     </section>
 
     <section id="demo">

@@ -1,0 +1,21 @@
+# CSD Buddy
+
+> CSD Buddy is a free, unofficial browser extension (Chrome, Edge, Brave; Manifest V3) that adds search, filters, sorting, CSV export and an eligibility view to the CSD AFD portal at afd.csdindia.gov.in. It reads every page of a product listing once and shows all products in one table, with "You can buy" shown by default. It is not affiliated with the Canteen Stores Department or the Government of India.
+
+Key facts:
+- Price: free. Permissions requested: none. Runs only on https://afd.csdindia.gov.in/*.
+- Privacy: no analytics, no tracking, no data sent anywhere. Product list and filter choices are cached locally in the browser for 12 hours.
+- Eligibility shown is exactly what the portal reports for the logged-in user's account; CSD Buddy does not decide eligibility.
+- Works for any product type on the portal (cars, two-wheelers, appliances, etc.); filters are derived from the products on the page.
+- It never places orders or changes anything on the portal.
+- Source code: https://github.com/manish-9245/csdbuddy
+
+## Docs
+- [Home and overview](https://manish-9245.github.io/csdbuddy/): what it does, install steps, FAQ
+- [How to see every product you can buy on the AFD portal](https://manish-9245.github.io/csdbuddy/guides/list-everything-you-can-buy-on-afd.html): step-by-step guide
+- [Why the AFD portal says "You are not eligible to buy this product"](https://manish-9245.github.io/csdbuddy/guides/not-eligible-to-buy-this-product.html): what the message means and what to do
+- [Privacy policy](https://manish-9245.github.io/csdbuddy/privacy.html)
+- [README on GitHub](https://github.com/manish-9245/csdbuddy/blob/main/README.md): features, how it works, known limits
+
+## Optional
+- [Branding guide](https://github.com/manish-9245/csdbuddy/blob/main/BRANDING.md)
