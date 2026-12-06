@@ -34,7 +34,7 @@ Creates `dist/csd-buddy-chromium.zip` and `dist/csd-buddy-firefox.zip` plus `SHA
 1. Create a free account at <https://addons.mozilla.org/developers/>.
 2. **Submit a new add-on → On this site** (listed) and upload `csd-buddy-firefox.zip`.
 3. **Listing:** name `CSD Buddy`, summary (≤250 chars): *Search, filter and sort the CSD AFD portal and see what you can buy at a glance. Free, private, unofficial.* Description from STORE_LISTING.md. Category *Shopping*. Support site: the GitHub issues URL. Privacy policy: the privacy URL above.
-4. **License:** AMO requires you to pick one. Choose a licence for the source (MIT is common) or "All Rights Reserved".
+4. **License:** choose **MIT License** (the repo is MIT licensed, see `LICENSE`).
 5. **Notes to reviewer:** "Content script only, runs on https://afd.csdindia.gov.in/*, requires a login to the portal. No build step; the uploaded source is unminified. Source: https://github.com/manish-9245/csdbuddy". Link the screen recording.
 6. Firefox signs the add-on once approved. Want it live sooner? Choose **On your own** (unlisted): AMO signs it automatically within minutes and gives you a signed `.xpi` you can host on the site for one-click installs.
 

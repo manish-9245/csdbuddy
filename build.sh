@@ -5,8 +5,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 rm -rf dist && mkdir -p dist/chromium dist/firefox
-cp -R content.js icons _locales manifest.json dist/chromium/
-cp -R content.js icons _locales dist/firefox/
+cp -R content.js icons _locales manifest.json LICENSE dist/chromium/
+cp -R content.js icons _locales LICENSE dist/firefox/
 python3 - <<'PY'
 import json
 m = json.load(open('manifest.json'))

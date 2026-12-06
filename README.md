@@ -22,6 +22,7 @@
   <img alt="Permissions: none" src="https://img.shields.io/badge/permissions-none-0f766e">
   <img alt="No tracking" src="https://img.shields.io/badge/tracking-none-0f766e">
   <img alt="No build step" src="https://img.shields.io/badge/build-none-0f766e">
+  <img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-0f766e">
   <img alt="Unofficial" src="https://img.shields.io/badge/status-unofficial-f59e0b">
 </p>
 
@@ -133,6 +134,7 @@ Full text in [PRIVACY.md](PRIVACY.md).
 ```
 csdbuddy/
 ├── wrangler.jsonc       Cloudflare deploy config for the site (serves docs/)
+├── LICENSE              MIT licence
 ├── manifest.json        Manifest V3, content script only, no permissions
 ├── content.js           The whole extension: crawl, parse, filter, UI, mascot
 ├── icons/               Toolbar and store icons (16, 32, 48, 128)
@@ -168,7 +170,7 @@ bash build.sh   # writes dist/csd-buddy-chromium.zip and dist/csd-buddy-firefox.
 
 ## Contributing
 
-Bug reports and ideas are welcome in [issues](https://github.com/manish-9245/csdbuddy/issues). If the portal changes and something breaks, the most useful report says which page you were on and what you expected to see (please leave out personal details).
+Bug reports and ideas are welcome in [issues](https://github.com/manish-9245/csdbuddy/issues), and pull requests are welcome under the MIT licence. If the portal changes and something breaks, the most useful report says which page you were on and what you expected to see (please leave out personal details).
 
 ## Roadmap ideas
 
@@ -180,7 +182,7 @@ Bug reports and ideas are welcome in [issues](https://github.com/manish-9245/csd
 
 ## Licence
 
-No licence has been chosen yet, so all rights are reserved by default. Add a `LICENSE` file (MIT is common for small extensions) to let others use and contribute.
+[MIT](LICENSE). Free to use, modify and share. If you redistribute it, please keep the "unofficial, not affiliated with CSD or the Government of India" wording.
 
 ---
 
