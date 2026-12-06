@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+
+Sitemap: https://manish-9245.github.io/csdbuddy/sitemap.xml

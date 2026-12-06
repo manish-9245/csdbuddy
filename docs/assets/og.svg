@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b4f4a"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#0b4f4a"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g transform="translate(770 100) scale(3)">
+    <rect width="128" height="128" rx="30" fill="url(#g)" stroke="#ffffff33" stroke-width="1.2"/>
+    <path d="M34 30h34c2.4 0 4.7 1 6.4 2.7l27 27a9 9 0 0 1 0 12.7L72.3 95.7a9 9 0 0 1-12.7 0l-27-27A9 9 0 0 1 30 62.3V34a4 4 0 0 1 4-4z" fill="#fff"/>
+    <circle cx="42" cy="42" r="5" fill="#0f766e"/>
+    <circle cx="60" cy="47" r="5.4" fill="#0b4f4a"/><circle cx="61.7" cy="45.3" r="1.6" fill="#fff"/>
+    <circle cx="77" cy="47" r="5.4" fill="#0b4f4a"/><circle cx="78.7" cy="45.3" r="1.6" fill="#fff"/>
+    <path d="M52 70l9 9 19-20" fill="none" stroke="#f59e0b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="102" cy="26" r="7" fill="#fbbf24"/>
+  </g>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#fff">
+    <text x="80" y="230" font-size="92" font-weight="800" letter-spacing="-2">CSD Buddy</text>
+    <text x="80" y="310" font-size="38" font-weight="500" fill="#d8f1ee">Find what you can actually buy</text>
+    <text x="80" y="362" font-size="38" font-weight="500" fill="#d8f1ee">on the CSD AFD portal.</text>
+    <text x="80" y="520" font-size="26" fill="#9fd8d1">Free Chrome extension · Search · Filter · Sort · Eligibility at a glance</text>
+    <text x="80" y="568" font-size="20" fill="#7cc4bb">Unofficial. Not affiliated with CSD or the Government of India.</text>
+  </g>
+</svg>
