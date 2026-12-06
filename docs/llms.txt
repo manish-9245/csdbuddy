@@ -11,10 +11,10 @@ Key facts:
 - Source code: https://github.com/manish-9245/csdbuddy
 
 ## Docs
-- [Home and overview](https://manish-9245.github.io/csdbuddy/): what it does, install steps, FAQ
-- [How to see every product you can buy on the AFD portal](https://manish-9245.github.io/csdbuddy/guides/list-everything-you-can-buy-on-afd.html): step-by-step guide
-- [Why the AFD portal says "You are not eligible to buy this product"](https://manish-9245.github.io/csdbuddy/guides/not-eligible-to-buy-this-product.html): what the message means and what to do
-- [Privacy policy](https://manish-9245.github.io/csdbuddy/privacy.html)
+- [Home and overview](https://csdbuddy.buildwithmanish.com/): what it does, install steps, FAQ
+- [How to see every product you can buy on the AFD portal](https://csdbuddy.buildwithmanish.com/guides/list-everything-you-can-buy-on-afd.html): step-by-step guide
+- [Why the AFD portal says "You are not eligible to buy this product"](https://csdbuddy.buildwithmanish.com/guides/not-eligible-to-buy-this-product.html): what the message means and what to do
+- [Privacy policy](https://csdbuddy.buildwithmanish.com/privacy.html)
 - [README on GitHub](https://github.com/manish-9245/csdbuddy/blob/main/README.md): features, how it works, known limits
 
 ## Optional

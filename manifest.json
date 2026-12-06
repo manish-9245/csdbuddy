@@ -5,7 +5,7 @@
   "short_name": "CSD Buddy",
   "version": "1.1",
   "description": "__MSG_extDesc__",
-  "homepage_url": "https://manish-9245.github.io/csdbuddy/",
+  "homepage_url": "https://csdbuddy.buildwithmanish.com/",
   "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
   "content_scripts": [{
     "matches": ["https://afd.csdindia.gov.in/*"],

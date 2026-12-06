@@ -23,7 +23,7 @@ The zip must have `manifest.json` at its top level. (`csd-buddy.zip` is gitignor
 2. **Add new item → upload `csd-buddy.zip`.**
 3. **Store listing tab:** paste from [STORE_LISTING.md](STORE_LISTING.md): description (English), category, language, website and support URLs. Upload the icon, the five screenshots from `store/screenshots/`, the small promo tile and the marquee tile from `store/promo/`.
 4. Add the **Hindi** listing: use the Hindi description from STORE_LISTING.md (the localised name and summary come from `_locales/hi`).
-5. **Privacy tab:** paste the single-purpose statement and permission justification, answer "remote code: no", select **no** data categories collected, tick the three certifications, and enter the privacy policy URL `https://manish-9245.github.io/csdbuddy/privacy.html` (turn on GitHub Pages first, see below).
+5. **Privacy tab:** paste the single-purpose statement and permission justification, answer "remote code: no", select **no** data categories collected, tick the three certifications, and enter the privacy policy URL `https://csdbuddy.buildwithmanish.com/privacy.html` (turn on GitHub Pages first, see below).
 6. **Distribution tab:** Public, all regions (or India only if you prefer), free.
 
 ## 3. Reviewer test instructions (important)
@@ -38,8 +38,8 @@ Record a short screen recording using the **sample catalogue** (see `store/make-
 
 The privacy-policy URL and the website link must resolve before you submit.
 
-- [ ] GitHub repo → **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `/docs`**.
-- [ ] Open https://manish-9245.github.io/csdbuddy/ and https://manish-9245.github.io/csdbuddy/privacy.html and confirm they load.
+- [ ] GitHub Pages is serving `main` / `/docs` with the custom domain (already configured via `docs/CNAME`).
+- [ ] Open https://csdbuddy.buildwithmanish.com/ and https://csdbuddy.buildwithmanish.com/privacy.html and confirm they load.
 
 ## 5. Submit and wait
 
@@ -50,7 +50,7 @@ The privacy-policy URL and the website link must resolve before you submit.
 
 - [ ] Add the store link to the README, the landing page (a prominent "Add to Chrome" button) and `docs/llms.txt`. Update the install section so the store is the primary way, with "load unpacked" as the developer option.
 - [ ] Add the store URL to the `SoftwareApplication` structured data on the landing page (`installUrl` and `downloadUrl`).
-- [ ] Submit https://manish-9245.github.io/csdbuddy/sitemap.xml in Google Search Console and verify the site.
+- [ ] Submit https://csdbuddy.buildwithmanish.com/sitemap.xml in Google Search Console and verify the site.
 - [ ] Ask real users for honest reviews. Do not offer incentives.
 - [ ] For each update: bump `version` in `manifest.json`, rebuild the zip, upload as a new version in the dashboard.
 

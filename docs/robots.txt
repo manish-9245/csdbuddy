@@ -17,4 +17,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://manish-9245.github.io/csdbuddy/sitemap.xml
+Sitemap: https://csdbuddy.buildwithmanish.com/sitemap.xml

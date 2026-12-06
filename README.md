@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://manish-9245.github.io/csdbuddy/">Website</a> ·
+  <a href="https://csdbuddy.buildwithmanish.com/">Website</a> ·
   <a href="#install">Install</a> ·
   <a href="#features">Features</a> ·
   <a href="PRIVACY.md">Privacy</a> ·
@@ -160,7 +160,7 @@ zip -r csd-buddy.zip manifest.json content.js icons _locales -x '*.DS_Store'
 
 ## Landing page
 
-`docs/` is a plain static site, set up to be served by GitHub Pages at <https://manish-9245.github.io/csdbuddy/>. To turn it on: **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `/docs`**. After it is live, submit `https://manish-9245.github.io/csdbuddy/sitemap.xml` to Google Search Console.
+`docs/` is a plain static site, served by GitHub Pages from `main` / `/docs` at <https://csdbuddy.buildwithmanish.com/> (custom domain set via `docs/CNAME`; DNS is a CNAME for `csdbuddy` pointing to `manish-9245.github.io`). After it is live, submit `https://csdbuddy.buildwithmanish.com/sitemap.xml` to Google Search Console.
 
 ## Contributing
 

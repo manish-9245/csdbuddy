@@ -11,9 +11,9 @@ Everything to paste into the Developer Dashboard. Copy is written to read natura
 | **Category** | Shopping (alternative: Productivity) |
 | **Primary language** | English (India) / English |
 | **Additional listing language** | Hindi (`hi`) |
-| **Website** | https://manish-9245.github.io/csdbuddy/ |
+| **Website** | https://csdbuddy.buildwithmanish.com/ |
 | **Support URL** | https://github.com/manish-9245/csdbuddy/issues |
-| **Privacy policy URL** | https://manish-9245.github.io/csdbuddy/privacy.html |
+| **Privacy policy URL** | https://csdbuddy.buildwithmanish.com/privacy.html |
 | **Icon** | `icons/128.png` |
 | **Screenshots** (1280×800, up to 5) | `store/screenshots/1-…` to `5-…` (sample data only) |
 | **Small promo tile** (440×280) | `store/promo/small-promo-tile-440x280.png` |
