@@ -1,0 +1,35 @@
+{
+  "slug": "csd-buddy",
+  "name": {
+    "en-US": "CSD Buddy"
+  },
+  "summary": {
+    "en-US": "Search, filter and sort the CSD AFD portal and see what you can buy at a glance. Free, private, unofficial."
+  },
+  "description": {
+    "en-US": "CSD Buddy helps you shop the CSD AFD portal faster. It reads every page of a product listing once and shows everything in one searchable table, with the products you are eligible to buy shown first.\n\nWHAT YOU GET\n- Eligibility first: the default view shows only products you can buy. Switch to \"Above limit\" to see the portal's reason for the rest, or \"All\" for everything.\n- Search that works: type \"nexon amt\" or \"brezza zxi\"; every word must match, and matches are highlighted.\n- Filters that fit the catalogue: category, brand, keywords from product names and price ranges, with live counts. Works for cars, two-wheelers, appliances and anything else the portal lists.\n- Sort by price or name. Export exactly what you see as a CSV file.\n- Remembers your filters. Light and dark mode. Works in a narrow window too.\n- Meet Tagi, the price-tag mascot.\n\nHOW TO USE IT\nLog in to afd.csdindia.gov.in, open any search, category or shop listing, and click the CSD Buddy button at the bottom right. The first read takes about a minute because the portal is slow; after that it is instant for 12 hours.\n\nPRIVATE BY DESIGN\nEverything stays in your browser. CSD Buddy only talks to afd.csdindia.gov.in, has no analytics or tracking, and never places orders or changes anything on the portal.\n\nUNOFFICIAL\nCSD Buddy is an independent tool, not affiliated with, endorsed by or supported by the Canteen Stores Department or the Government of India. Eligibility shown is what the portal reports for your account.\n\nSource code (MIT): https://github.com/manish-9245/csdbuddy"
+  },
+  "categories": {
+    "firefox": [
+      "shopping"
+    ]
+  },
+  "homepage": {
+    "en-US": "https://csdbuddy.buildwithmanish.com/"
+  },
+  "support_url": {
+    "en-US": "https://github.com/manish-9245/csdbuddy/issues"
+  },
+  "privacy_policy": {
+    "en-US": "CSD Buddy does not collect, transmit or sell any data. It runs only on https://afd.csdindia.gov.in/*, reads the product listing pages you are already viewing using your existing session, and stores a cached copy of the product list and your filter choices locally in your browser. It has no analytics, tracking or third-party servers, requests no extension permissions beyond running on that site, and never places orders or changes anything on the portal. Full policy: https://csdbuddy.buildwithmanish.com/privacy"
+  },
+  "is_experimental": false,
+  "requires_payment": false,
+  "version": {
+    "license": "MIT",
+    "release_notes": {
+      "en-US": "First release: search, filters, sorting, CSV export, eligibility view and the Tagi mascot."
+    },
+    "approval_notes": "Content-script-only extension (no background page, no remote code, no network requests except same-origin listing pages on https://afd.csdindia.gov.in). The portal requires a login, so a reviewer account is not possible; the code is unminified and has no build step: the uploaded files are the source. Source repository (MIT): https://github.com/manish-9245/csdbuddy . To exercise the UI without the portal, a mock catalogue is in store/mock/ of the repo (serve it locally and add its origin to content_scripts.matches in a test build). Screenshots with sample data: store/screenshots/."
+  }
+}

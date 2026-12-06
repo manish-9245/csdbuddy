@@ -31,6 +31,8 @@ Creates `dist/csd-buddy-chromium.zip` and `dist/csd-buddy-firefox.zip` plus `SHA
 
 ## Firefox Add-ons (AMO)
 
+**Fastest: submit from the command line, no browser needed.** Generate a free API key at <https://addons.mozilla.org/developers/addon/api/key/> (while signed in), then run `bash publish-firefox.sh` and paste the issuer and secret when asked (they are never written to disk). It builds the package and submits it with the listing in `store/amo-metadata.json`. The manual steps below do the same thing by hand.
+
 1. Create a free account at <https://addons.mozilla.org/developers/>.
 2. **Submit a new add-on → On this site** (listed) and upload `csd-buddy-firefox.zip`.
 3. **Listing:** name `CSD Buddy`, summary (≤250 chars): *Search, filter and sort the CSD AFD portal and see what you can buy at a glance. Free, private, unofficial.* Description from STORE_LISTING.md. Category *Shopping*. Support site: the GitHub issues URL. Privacy policy: the privacy URL above.
