@@ -27,6 +27,12 @@
   const nice = n => { const m = 10 ** Math.max(0, Math.floor(Math.log10(n)) - 1); return Math.round(n / m) * m; };
   const title = s => s.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
   const rx = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // Parse markup with DOMParser and adopt the nodes (all dynamic values are escaped by esc() before they get here).
+  const put = (el, html) => {
+    const tb = el.tagName === 'TBODY';
+    const d = new DOMParser().parseFromString(tb ? `<table><tbody>${html}</tbody></table>` : `<body>${html}</body>`, 'text/html');
+    el.replaceChildren(...(tb ? d.querySelector('tbody') : d.body).childNodes);
+  };
 
   // ---------- crawl & parse ----------
   const parse = doc => [...doc.querySelectorAll('li.product')].map(e => {
@@ -82,7 +88,7 @@
   const host = document.createElement('div');
   host.style.cssText = 'position:fixed;z-index:2147483647;top:0;left:0';
   const root = host.attachShadow({ mode: 'open' });
-  root.innerHTML = `<style>
+  put(root, `<style>
     :host{--bg:#f4f7f7;--rail:#eaf0f0;--card:#fff;--ink:#14302d;--mute:#4f6563;--line:#d9e3e2;--brand:#0f766e;--brandInk:#fff;--brandSoft:#dcefed;--hl:#fde68a;--ok:#0a6b2d;--okbg:#e1f5e8;--no:#a8231a;--nobg:#fcebe9;--warn:#8a5a00;--warnbg:#fdf1d6;--shadow:0 1px 2px #0b2a2610}
     @media(prefers-color-scheme:dark){:host{--bg:#0d1514;--rail:#111c1b;--card:#15211f;--ink:#e4f1ef;--mute:#9bb3af;--line:#25383a;--brand:#2dd4bf;--brandInk:#06201c;--brandSoft:#17332f;--hl:#6b5200;--ok:#6ee79a;--okbg:#12301f;--no:#ff9b92;--nobg:#3a1a19;--warn:#f5c451;--warnbg:#3a2d0a;--shadow:none}}
     *{box-sizing:border-box;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -215,7 +221,7 @@
         <div id="empty" class="empty" hidden><b>No products match</b>Loosen a filter or clear them all.<br><button class="btn" id="clr" style="margin-top:12px">Clear all filters</button></div>
       </main>
     </div>
-  </div>`;
+  </div>`);
   document.body.append(host);
   const $ = id => root.getElementById(id);
 
@@ -278,7 +284,7 @@
     });
     h += `<section class="grp"><h3>Price (₹)</h3><div class="prices"><input id="pmin" type="number" min="0" placeholder="${prices[0] || 0}" value="${esc(st.min)}" aria-label="Minimum price"><span>to</span><input id="pmax" type="number" min="0" placeholder="${prices.at(-1) || 0}" value="${esc(st.max)}" aria-label="Maximum price"></div>`
       + `<div class="presets">${presets.map(([a, b, l], i) => `<button class="btn${(st.min === String(a || '') && st.max === String(b)) ? ' on' : ''}" data-pre="${i}">${l}</button>`).join('')}</div></section>`;
-    $('rail').innerHTML = h;
+    put($('rail'), h);
     $('rail').querySelectorAll('[data-pre]').forEach(b => b.onclick = () => { const [a, c] = presets[b.dataset.pre]; const on = st.min === String(a || '') && st.max === String(c); st.min = on ? '' : String(a || ''); st.max = on ? '' : String(c); render(); });
     $('pmin').oninput = e => { st.min = e.target.value; render(); };
     $('pmax').oninput = e => { st.max = e.target.value; render(); };
@@ -291,7 +297,7 @@
     if (st.q) c.push(['q', '', `“${st.q}”`]);
     facets.forEach(f => st.sel[f.id].forEach(v => c.push([f.id, v, v])));
     if (st.min !== '' || st.max !== '') c.push(['price', '', `${st.min !== '' ? inr(+st.min) : '₹0'} to ${st.max !== '' ? inr(+st.max) : 'any'}`]);
-    $('chips').innerHTML = c.map(([k, v, l], i) => `<button class="chip" data-chip="${i}" aria-label="Remove filter ${esc(l)}">${esc(l)} <b>✕</b></button>`).join('') + (c.length > 1 ? '<button class="clear" id="clr2">Clear all</button>' : '');
+    put($('chips'), c.map(([k, v, l], i) => `<button class="chip" data-chip="${i}" aria-label="Remove filter ${esc(l)}">${esc(l)} <b>✕</b></button>`).join('') + (c.length > 1 ? '<button class="clear" id="clr2">Clear all</button>' : ''));
     $('chips').querySelectorAll('[data-chip]').forEach(b => b.onclick = () => {
       const [k, v] = c[b.dataset.chip];
       if (k === 'q') st.q = ''; else if (k === 'price') st.min = st.max = ''; else st.sel[k] = st.sel[k].filter(t => t !== v);
@@ -307,7 +313,7 @@
 
   const render = skipRail => {
     const rows = view();
-    $('rows').innerHTML = rows.map(row).join('');
+    put($('rows'), rows.map(row).join(''));
     $('empty').hidden = !!rows.length || !data.length;
     if (data.length && !rows.length) { mood('sad'); say('Nothing matches. Try loosening a filter.', 0); } else if (mascots[0]?.dataset.mood === 'sad') { mood('idle'); say(listingName, 0); }
     renderRail();
@@ -317,12 +323,12 @@
     const [k, d] = st.sort.split(':');
     root.querySelectorAll('th').forEach(th => { const b = th.querySelector('button'); if (!b) return; b.dataset.k === k ? th.setAttribute('aria-sort', d > 0 ? 'ascending' : 'descending') : th.removeAttribute('aria-sort'); });
     const age = updated ? ` · updated ${Math.max(1, Math.round((Date.now() - updated) / 60000))} min ago` : '';
-    $('meta').innerHTML = `<span><b>${rows.length}</b> of ${data.length} products${age}</span><span><kbd>/</kbd> search · <kbd>Esc</kbd> close</span>`;
-    $('warn').innerHTML = failed ? `<p class="warn">${failed} page${failed > 1 ? 's' : ''} failed to load, so some products are missing. Press Refresh to retry.</p>` : '';
+    put($('meta'), `<span><b>${rows.length}</b> of ${data.length} products${age}</span><span><kbd>/</kbd> search · <kbd>Esc</kbd> close</span>`);
+    put($('warn'), failed ? `<p class="warn">${failed} page${failed > 1 ? 's' : ''} failed to load, so some products are missing. Press Refresh to retry.</p>` : '');
     try { localStorage[SKEY] = JSON.stringify(st); } catch (_) { /* ignore */ }
   };
 
-  const skeleton = () => { $('rows').innerHTML = Array(8).fill('<tr class="sk"><td><i style="width:60%"></i></td><td class="h"><i style="width:40%"></i></td><td><i style="width:50%;margin-left:auto"></i></td></tr>').join(''); };
+  const skeleton = () => { put($('rows'), Array(8).fill('<tr class="sk"><td><i style="width:60%"></i></td><td class="h"><i style="width:40%"></i></td><td><i style="width:50%;margin-left:auto"></i></td></tr>').join(''));  };
 
   const load = async force => {
     let c, crawled = false; try { c = JSON.parse(localStorage[key] || 'null'); } catch (_) { /* bad cache */ }

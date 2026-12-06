@@ -80,18 +80,19 @@ Motion stops when your system's “reduce motion” setting is on. Brand details
 
 ## Install
 
-CSD Buddy is not on the Chrome Web Store yet, so load it as an unpacked extension (about two minutes). It works in Chrome and other Chromium browsers such as Edge and Brave.
+**Free, no account.** Chrome has no free one-click store, so CSD Buddy ships as a download you load once (about two minutes). It works in Chrome, Edge, Brave and Opera.
 
-1. **Get the code.** Click **Code → Download ZIP** on this page and unzip it, or clone it:
-   ```bash
-   git clone https://github.com/manish-9245/csdbuddy.git
-   ```
-2. Open `chrome://extensions` in your browser.
+1. **Get it.** Download [`csd-buddy-chromium.zip`](https://csdbuddy.buildwithmanish.com/download/csd-buddy-chromium.zip) and unzip it somewhere permanent. (Or use the [latest GitHub release](https://github.com/manish-9245/csdbuddy/releases/latest), or clone the repo.) Checksums are in [`SHA256SUMS`](https://csdbuddy.buildwithmanish.com/download/SHA256SUMS).
+2. Open `chrome://extensions` (Edge: `edge://extensions`).
 3. Turn on **Developer mode** (top right).
-4. Click **Load unpacked** and choose the folder that contains `manifest.json` (the unzipped or cloned folder).
+4. Click **Load unpacked** and choose the folder that contains `manifest.json`.
 5. Log in to the AFD portal, open any product listing or search result, and click the **CSD Buddy** button at the bottom right.
 
 The first run takes about a minute because the portal is slow. After that it is instant.
+
+**Firefox:** `csd-buddy-firefox.zip` is the Firefox package (build it with `bash build.sh`). Release Firefox only runs signed add-ons, so install it from Firefox Add-ons once listed, or test it temporarily via `about:debugging` → *This Firefox* → *Load Temporary Add-on* (pick `manifest.json` from the unzipped folder).
+
+**Store listings:** the plan for free stores (Edge Add-ons, Firefox Add-ons, Opera) is in [DISTRIBUTION.md](DISTRIBUTION.md).
 
 ## Using it
 
@@ -140,7 +141,9 @@ csdbuddy/
 ├── BRANDING.md          Name, logo, colour, voice and mascot guide
 ├── PRIVACY.md           Privacy policy
 ├── STORE_LISTING.md     Chrome Web Store copy, SEO and GEO notes
-├── STORE_SUBMISSION.md  Step-by-step publishing checklist
+├── DISTRIBUTION.md      Free distribution plan (Edge, Firefox, Opera, direct)
+├── STORE_SUBMISSION.md  Chrome Web Store checklist (US$5, optional)
+├── build.sh             Builds the Chromium and Firefox packages
 ├── store/               Store assets: screenshots, promo tiles, mock catalogue
 │   └── make-screenshots.sh   Regenerates the screenshots (needs Chrome)
 └── docs/                Landing page, guides and write-up (static)
@@ -153,10 +156,10 @@ csdbuddy/
 
 There is no build step. Edit `content.js`, click the reload icon for CSD Buddy on `chrome://extensions`, then refresh the portal tab.
 
-Package for the Chrome Web Store (extension files only):
+Package for distribution:
 
 ```bash
-zip -r csd-buddy.zip manifest.json content.js icons _locales -x '*.DS_Store'
+bash build.sh   # writes dist/csd-buddy-chromium.zip and dist/csd-buddy-firefox.zip
 ```
 
 ## Landing page
@@ -173,7 +176,7 @@ Bug reports and ideas are welcome in [issues](https://github.com/manish-9245/csd
 - Favourites that persist.
 - “Newly eligible” and price-change notices when a refresh finds differences.
 - Saved searches.
-- Listing on the Chrome Web Store (see [STORE_SUBMISSION.md](STORE_SUBMISSION.md)).
+- Listings on Edge Add-ons and Firefox Add-ons (see [DISTRIBUTION.md](DISTRIBUTION.md)); Chrome Web Store later if the US$5 is ever worth it.
 
 ## Licence
 

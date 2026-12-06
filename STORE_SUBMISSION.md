@@ -1,4 +1,6 @@
-# Publishing CSD Buddy on the Chrome Web Store
+# Publishing CSD Buddy on the Chrome Web Store (optional, US$5)
+
+> Looking for the free route? See [DISTRIBUTION.md](DISTRIBUTION.md): Edge Add-ons, Firefox Add-ons, Opera and direct download cost nothing.
 
 The store requires the publisher to sign in, pay a one-time registration fee, verify their identity and accept the store's terms, so these steps are done by you in the browser. Everything you need to paste or upload is already in this repo.
 
@@ -12,7 +14,7 @@ The store requires the publisher to sign in, pay a one-time registration fee, ve
 ## 1. Build the package
 
 ```bash
-zip -r csd-buddy.zip manifest.json content.js icons _locales -x '*.DS_Store'
+bash build.sh   # then upload dist/csd-buddy-chromium.zip
 ```
 
 The zip must have `manifest.json` at its top level. (`csd-buddy.zip` is gitignored; attach it to a GitHub release if you like.)
@@ -20,7 +22,7 @@ The zip must have `manifest.json` at its top level. (`csd-buddy.zip` is gitignor
 ## 2. Create the item
 
 1. Open the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole) and register as a developer if prompted.
-2. **Add new item → upload `csd-buddy.zip`.**
+2. **Add new item → upload `dist/csd-buddy-chromium.zip`.**
 3. **Store listing tab:** paste from [STORE_LISTING.md](STORE_LISTING.md): description (English), category, language, website and support URLs. Upload the icon, the five screenshots from `store/screenshots/`, the small promo tile and the marquee tile from `store/promo/`.
 4. Add the **Hindi** listing: use the Hindi description from STORE_LISTING.md (the localised name and summary come from `_locales/hi`).
 5. **Privacy tab:** paste the single-purpose statement and permission justification, answer "remote code: no", select **no** data categories collected, tick the three certifications, and enter the privacy policy URL `https://csdbuddy.buildwithmanish.com/privacy` (the site must be live first, see below).
