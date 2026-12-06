@@ -36,4 +36,4 @@ Add language **Hindi** and paste the Hindi description from `STORE_LISTING.md`. 
 
 ## After it is approved
 - Add the Edge listing link to the README, the landing page and `docs/llms.txt`.
-- For later updates, Microsoft's Publish API can upload new packages to an existing listing (needs an API key and client ID from the dashboard); the first submission has to be done in the dashboard.
+- **Updates without the browser:** in Partner Center open *Microsoft Edge → Publish API → Create API credentials*, then run `bash store-edge-secret.sh` once (saves client ID, product ID and key in the macOS Keychain) and `bash publish-edge.sh` for every new version. The Publish API only updates an existing listing, so the first submission must be done in the dashboard. `publish-edge.sh` follows Microsoft's v1.1 docs and has not been run against a live listing yet.
