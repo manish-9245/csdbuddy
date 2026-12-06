@@ -5,8 +5,12 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 bash build.sh >/dev/null
-[ -n "${WEB_EXT_API_KEY:-}" ]    || read -r -p "AMO JWT issuer (looks like user:12345:67): " WEB_EXT_API_KEY
-[ -n "${WEB_EXT_API_SECRET:-}" ] || { read -r -s -p "AMO JWT secret (hidden): " WEB_EXT_API_SECRET; echo; }
+# Credentials come from (in order): env vars, macOS Keychain (see store-amo-secret.sh), or a prompt.
+kc() { security find-generic-password -a "$USER" -s "$1" -w 2>/dev/null || true; }
+WEB_EXT_API_KEY="${WEB_EXT_API_KEY:-$(kc csdbuddy-amo-issuer)}"
+WEB_EXT_API_SECRET="${WEB_EXT_API_SECRET:-$(kc csdbuddy-amo-secret)}"
+[ -n "$WEB_EXT_API_KEY" ]    || read -r -p "AMO JWT issuer (looks like user:12345:67): " WEB_EXT_API_KEY
+[ -n "$WEB_EXT_API_SECRET" ] || { read -r -s -p "AMO JWT secret (hidden): " WEB_EXT_API_SECRET; echo; }
 export WEB_EXT_API_KEY WEB_EXT_API_SECRET
 npx --yes web-ext@latest sign --source-dir dist/firefox --channel listed \
   --amo-metadata store/amo-metadata.json --artifacts-dir dist/signed

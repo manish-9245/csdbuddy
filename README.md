@@ -12,6 +12,7 @@
 <p align="center">
   <a href="https://csdbuddy.buildwithmanish.com/">Website</a> ·
   <a href="#install">Install</a> ·
+  <a href="https://addons.mozilla.org/en-US/firefox/addon/csd-buddy/">Firefox</a> ·
   <a href="#features">Features</a> ·
   <a href="PRIVACY.md">Privacy</a> ·
   <a href="https://github.com/manish-9245/csdbuddy/issues">Report a problem</a>
@@ -91,7 +92,7 @@ Motion stops when your system's “reduce motion” setting is on. Brand details
 
 The first run takes about a minute because the portal is slow. After that it is instant.
 
-**Firefox:** `csd-buddy-firefox.zip` is the Firefox package (build it with `bash build.sh`). Release Firefox only runs signed add-ons, so install it from Firefox Add-ons once listed, or test it temporarily via `about:debugging` → *This Firefox* → *Load Temporary Add-on* (pick `manifest.json` from the unzipped folder).
+**Firefox:** [CSD Buddy on Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/csd-buddy/). *Submitted and under Mozilla review; the link goes live once it is approved.* Until then, `csd-buddy-firefox.zip` is the Firefox package. Release Firefox only runs signed add-ons, so for now test it temporarily via `about:debugging` → *This Firefox* → *Load Temporary Add-on* (pick `manifest.json` from the unzipped folder).
 
 **Store listings:** the plan for free stores (Edge Add-ons, Firefox Add-ons, Opera) is in [DISTRIBUTION.md](DISTRIBUTION.md).
 
