@@ -22,6 +22,8 @@ Creates `dist/csd-buddy-chromium.zip` and `dist/csd-buddy-firefox.zip` plus `SHA
 
 ## Microsoft Edge Add-ons (recommended first)
 
+Everything to paste is in [`store/EDGE_LISTING.md`](store/EDGE_LISTING.md). The steps below are the overview.
+
 1. Sign in at <https://partner.microsoft.com/dashboard/microsoftedge/overview> with a Microsoft account and register as a developer (free for individuals).
 2. **Create new extension** and upload `csd-buddy-chromium.zip`.
 3. **Properties:** category *Shopping*, privacy policy `https://csdbuddy.buildwithmanish.com/privacy`, website `https://csdbuddy.buildwithmanish.com/`, support `https://github.com/manish-9245/csdbuddy/issues`.
