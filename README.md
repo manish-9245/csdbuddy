@@ -131,6 +131,7 @@ Full text in [PRIVACY.md](PRIVACY.md).
 
 ```
 csdbuddy/
+├── wrangler.jsonc       Cloudflare deploy config for the site (serves docs/)
 ├── manifest.json        Manifest V3, content script only, no permissions
 ├── content.js           The whole extension: crawl, parse, filter, UI, mascot
 ├── icons/               Toolbar and store icons (16, 32, 48, 128)
@@ -160,7 +161,7 @@ zip -r csd-buddy.zip manifest.json content.js icons _locales -x '*.DS_Store'
 
 ## Landing page
 
-`docs/` is a plain static site, served by GitHub Pages from `main` / `/docs` at <https://csdbuddy.buildwithmanish.com/> (custom domain set via `docs/CNAME`; DNS is a CNAME for `csdbuddy` pointing to `manish-9245.github.io`). After it is live, submit `https://csdbuddy.buildwithmanish.com/sitemap.xml` to Google Search Console.
+`docs/` is a plain static site, hosted on Cloudflare at <https://csdbuddy.buildwithmanish.com/> (Workers static assets, configured in `wrangler.jsonc`). Deploy it with `npx wrangler deploy` from the repo root (needs `CLOUDFLARE_API_TOKEN` or `wrangler login`). After changes go live, submit `https://csdbuddy.buildwithmanish.com/sitemap.xml` to Google Search Console.
 
 ## Contributing
 

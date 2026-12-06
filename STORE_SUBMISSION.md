@@ -23,7 +23,7 @@ The zip must have `manifest.json` at its top level. (`csd-buddy.zip` is gitignor
 2. **Add new item → upload `csd-buddy.zip`.**
 3. **Store listing tab:** paste from [STORE_LISTING.md](STORE_LISTING.md): description (English), category, language, website and support URLs. Upload the icon, the five screenshots from `store/screenshots/`, the small promo tile and the marquee tile from `store/promo/`.
 4. Add the **Hindi** listing: use the Hindi description from STORE_LISTING.md (the localised name and summary come from `_locales/hi`).
-5. **Privacy tab:** paste the single-purpose statement and permission justification, answer "remote code: no", select **no** data categories collected, tick the three certifications, and enter the privacy policy URL `https://csdbuddy.buildwithmanish.com/privacy.html` (turn on GitHub Pages first, see below).
+5. **Privacy tab:** paste the single-purpose statement and permission justification, answer "remote code: no", select **no** data categories collected, tick the three certifications, and enter the privacy policy URL `https://csdbuddy.buildwithmanish.com/privacy` (the site must be live first, see below).
 6. **Distribution tab:** Public, all regions (or India only if you prefer), free.
 
 ## 3. Reviewer test instructions (important)
@@ -38,8 +38,8 @@ Record a short screen recording using the **sample catalogue** (see `store/make-
 
 The privacy-policy URL and the website link must resolve before you submit.
 
-- [ ] GitHub Pages is serving `main` / `/docs` with the custom domain (already configured via `docs/CNAME`).
-- [ ] Open https://csdbuddy.buildwithmanish.com/ and https://csdbuddy.buildwithmanish.com/privacy.html and confirm they load.
+- [ ] The site is hosted on Cloudflare (`wrangler.jsonc`, custom domain `csdbuddy.buildwithmanish.com`). Redeploy with `npx wrangler deploy` after any change.
+- [ ] Open https://csdbuddy.buildwithmanish.com/ and https://csdbuddy.buildwithmanish.com/privacy and confirm they load.
 
 ## 5. Submit and wait
 
